@@ -1,0 +1,51 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Open Code Review
+description: The Open Code Review CLI (ocr) and its delegate skill for any sandbox
+sourceUrl: https://github.com/azhukaudev/sbx-open-code-review
+licenses: [MIT, Apache-2.0]
+
+args:
+  version:
+    default: "1.14.12"
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+    description: Open Code Review release to install
+    buildArg: OCR_VERSION
+
+provides: ["open-code-review@${{ kit.args.version }}"]
+
+capabilities:
+  # This entry is optional. A sandbox with no agent has no skills directory,
+  # and a sandbox that already has a skill of this name keeps its own. A
+  # required entry would stop both from starting.
+  - type: com.docker.sandbox/agent-skill@1
+    name: Open Code Review (delegate)
+    optional: true
+    config:
+      path: /opt/open-code-review/skills/open-code-review-delegate
+
+  # A kit set uses one agent-context version. Offer both as optional so
+  # the runtime keeps the one the other kits use.
+  - type: com.docker.sandbox/agent-context@1
+    optional: true
+    config:
+      content: &agent-note |
+        `ocr` (Open Code Review) is on PATH. No LLM is set up for it, so
+        review code in delegate mode. `ocr delegate preview` lists the
+        files to review and `ocr delegate rule <paths>` prints their
+        rules. You do the review yourself.
+        Follow the `open-code-review-delegate` skill. If it is not among
+        your skills, read
+        /opt/open-code-review/skills/open-code-review-delegate/SKILL.md.
+
+  - type: com.docker.sandbox/agent-context@2
+    optional: true
+    config:
+      # The note is short. It is also the only pointer to the skill for an
+      # agent with no skills directory. So load it directly instead of
+      # behind an on-demand link.
+      delivery: inline
+      content: *agent-note
+
+dockerfile: sbx-open-code-review.dockerfile
