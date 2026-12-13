@@ -5,6 +5,7 @@ displayName: Open Code Review
 description: The Open Code Review CLI (ocr) and its delegate skill for any sandbox
 sourceUrl: https://github.com/azhukaudev/sbx-open-code-review
 licenses: [MIT, Apache-2.0]
+version: ${{ kit.args.version }}
 
 args:
   version:
