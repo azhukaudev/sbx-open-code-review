@@ -7,7 +7,7 @@ Add the kit to a sandbox and the agent can review code with `ocr` in delegate mo
 ## Use
 
 ```sh
-sbx run claude --kit docker.io/azhukaudev/sbx-open-code-review:1.14.13
+sbx run claude --kit docker.io/azhukaudev/sbx-open-code-review:1.14.14
 ```
 
 The kit works with `claude`, `codex`, and `shell`. It needs `sbx` 0.48 or newer.
@@ -55,7 +55,7 @@ docker login
 docker buildx create --name kit-builder --driver docker-container --bootstrap
 docker buildx build --builder kit-builder ./kit -f ./kit/sbx-open-code-review.yaml \
   --platform linux/amd64,linux/arm64 --provenance=mode=min --push \
-  -t docker.io/<account>/sbx-open-code-review:1.14.13 \
+  -t docker.io/<account>/sbx-open-code-review:1.14.14 \
   -t docker.io/<account>/sbx-open-code-review:latest
 ```
 
