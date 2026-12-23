@@ -9,7 +9,7 @@ version: ${{ kit.args.version }}
 
 args:
   version:
-    default: "1.15.0"
+    default: "1.15.1"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
     description: Open Code Review release to install
     buildArg: OCR_VERSION
